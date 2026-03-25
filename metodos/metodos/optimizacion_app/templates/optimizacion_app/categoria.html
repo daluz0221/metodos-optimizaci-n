@@ -1,0 +1,20 @@
+{% extends "optimizacion_app/base.html" %}
+{% block title %}{{ titulo }} · Métodos numéricos{% endblock %}
+{% block content %}
+  <h1>{{ titulo }}</h1>
+  <p class="lead">Selecciona un método. Los parámetros que necesita cada algoritmo se pedirán en el siguiente paso.</p>
+
+  <div class="grid">
+    {% for m in metodos %}
+      <a class="card" href="{% url 'metodo' metodo_id=m.id %}">
+        <h2>{{ m.titulo }}</h2>
+        <p>{{ m.descripcion }}</p>
+        <div class="cta">Configurar y ejecutar →</div>
+      </a>
+    {% endfor %}
+  </div>
+
+  <p class="muted" style="margin-top:22px;">
+    <a class="pill" href="{% url 'home' %}">← Volver al inicio</a>
+  </p>
+{% endblock %}

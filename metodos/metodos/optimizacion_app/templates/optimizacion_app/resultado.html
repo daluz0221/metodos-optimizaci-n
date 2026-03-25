@@ -1,0 +1,56 @@
+{% extends "optimizacion_app/base.html" %}
+{% block title %}Resultados · {{ meta.titulo }}{% endblock %}
+{% block content %}
+  <h1>Resultados · {{ meta.titulo }}</h1>
+  <p class="lead">Tabla de iteraciones y gráficas generadas a partir de la función definida en el código del método.</p>
+
+  {% if resumen_items %}
+    <div class="kpi">
+      {% for label, val in resumen_items %}
+        <span><strong>{{ label }}:</strong> {{ val }}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <div class="panel">
+    <h2 style="margin-top:0;font-size:1.05rem;">Tabla de iteraciones</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            {% for c in cols %}<th>{{ c }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+            <tr>
+              {% for cell in r %}<td>{{ cell }}</td>{% endfor %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-top:0;font-size:1.05rem;">Función del método</h2>
+    <div class="fig">
+      <img alt="Gráfica de la función" src="data:image/png;base64,{{ img_func }}">
+    </div>
+  </div>
+
+  {% if muestra_error and img_err %}
+    <div class="panel">
+      <h2 style="margin-top:0;font-size:1.05rem;">Error por iteración</h2>
+      <div class="fig">
+        <img alt="Gráfica de error" src="data:image/png;base64,{{ img_err }}">
+      </div>
+    </div>
+  {% endif %}
+
+  <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:18px;">
+    <a class="btn secondary" href="{% url 'metodo' metodo_id=meta.id %}">Nuevo cálculo</a>
+    <a class="btn secondary" href="{% url 'categoria' slug=categoria_slug %}">Ver métodos</a>
+    <a class="btn secondary" href="{% url 'home' %}">Inicio</a>
+  </div>
+{% endblock %}

@@ -1,0 +1,13 @@
+*/entorno/
+*.env
+.ven/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pyw
+*.pyz
+*.pywz
+*.pyzw
+*.pyz
+db.sqlite3

@@ -1,0 +1,19 @@
+{% extends "optimizacion_app/base.html" %}
+{% block title %}Inicio · Métodos numéricos{% endblock %}
+{% block content %}
+  <h1>Explora métodos numéricos</h1>
+  <p class="lead">Elige si quieres trabajar con métodos para encontrar raíces de ecuaciones o puntos óptimos de una función.</p>
+
+  <div class="grid">
+    <a class="card" href="{% url 'categoria' slug='raices' %}">
+      <h2>Métodos para hallar raíces</h2>
+      <p>Bisección, falsa posición y Newton–Raphson para ecuaciones no lineales en una variable.</p>
+      <div class="cta">Abrir →</div>
+    </a>
+    <a class="card" href="{% url 'categoria' slug='optimos' %}">
+      <h2>Métodos para hallar puntos óptimos</h2>
+      <p>Newton (optimización), interpolación cuadrática, razón áurea y búsqueda aleatoria 2D.</p>
+      <div class="cta">Abrir →</div>
+    </a>
+  </div>
+{% endblock %}
